@@ -117,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
         method = self.command
         path = urlsplit(self.path).path
         host = self.headers.get("Host")
-        if host not in ("127.0.0.1:8000", "localhost:8000") or self.headers.get("Origin") not in (None, "http://" + host):
+        if host not in ("127.0.0.1:8000", "localhost:8000", "host.docker.internal:8000") or self.headers.get("Origin") not in (None, "http://" + host):
             raise Problem(403, "მოთხოვნის წყარო დაუშვებელია.")
         if method == "GET" and path in ("/", "/index.html"):
             return self.respond(200, (ROOT / "index.html").read_bytes(), "text/html")
