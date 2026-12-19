@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ka">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>სტუდენტის გეგმარი</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0e0f18;color:#f6f5ff;font:16px/1.5 system-ui,sans-serif;margin:0;color-scheme:dark}
+main{width:min(800px,92%);margin:clamp(24px,6vh,68px) auto}
+header,form,li,label,nav,button,.line{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between}
+h1,h2{margin:0;font-size:22px}
+h2{font-size:19px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7}
+header svg{background:#9574ff;padding:8px;border-radius:12px;width:43px;height:43px}
+time,button,small,p{color:#aaaabd;font-size:14px}
+section{position:relative;isolation:isolate;background:linear-gradient(105deg,#30245b,#6044ad 66%,#9875e6);border-radius:22px;padding:30px 34px;overflow:hidden;margin:28px 0}
+#sky{position:absolute;right:0;bottom:0;width:68%;height:100%;stroke:none;z-index:-1}
+strong{font-size:42px;letter-spacing:-1px}
+.track{height:8px;border-radius:10px;background:#ffffff33;width:44%;margin:7px 0 10px}
+#bar{height:100%;border-radius:inherit;background:#d9caff;transition:width .3s}
+small{color:#e3dcff}
+form,li{background:#1a1b29;border:1px solid #2c2d40;border-radius:15px;padding:8px 9px 8px 18px}
+form:focus-within{border-color:#a789ff}
+input[type=text]{min-width:0;flex:1;background:none;border:none;color:white;font:inherit;outline:none}
+button{border:0;background:none;cursor:pointer;padding:10px;justify-content:center;border-radius:10px;font-family:inherit}
+button:hover{background:#ffffff0d;color:white}
+form button{background:#b199ff;color:#19112f;font-weight:700;padding:13px 19px;gap:7px}
+form button:hover{background:#c4b1ff;color:#19112f}
+.line{margin:34px 0 16px;flex-wrap:wrap}
+nav{gap:2px}
+[aria-pressed=true]{background:#30294b;color:#cbb7ff}
+ul{padding:0}
+li{margin:10px 0}
+label{flex:1;cursor:pointer;min-height:46px;overflow-wrap:anywhere;gap:16px}
+input[type=checkbox]{appearance:none;margin:0;border:2px solid #717289;width:22px;height:22px;border-radius:7px;flex:none;cursor:pointer}
+input:checked{background:#b49aff;border-color:#b49aff}
+input:checked:after{content:"";display:block;width:5px;height:10px;border:solid #22183e;border-width:0 2px 2px 0;transform:rotate(45deg);margin:2px auto}
+input:checked+span{text-decoration:line-through;color:#9595aa}
+li button:hover{color:#ff94ab}
+p{text-align:center;padding:20px 0}
+#warning{color:#ffc79b}
+@media(max-width:620px){
+header{align-items:start;flex-direction:column;gap:6px}
+time{margin-left:54px}
+section{padding:22px 18px;margin:20px 0}
+#sky{width:60%;height:78%}
+.track{width:55%}
+form button span{display:none}
+form button{padding:12px}
+form{gap:5px;padding-left:10px}
+nav{width:100%;justify-content:space-between}
+nav button{font-size:13px;padding:10px 6px}
+h1{font-size:19px}
+li{padding-left:12px;gap:4px}
+label{gap:10px}
+}
+form{flex-wrap:wrap}
+form input[type=text],li label,.info{min-width:0}
+.options{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #353549;padding:10px 0 4px}
+.options label{font-size:13px;color:#c3bfd7;gap:6px;flex-wrap:wrap}
+select,input[type=date]{min-width:0;flex:1;background:#11121e;border:1px solid #3b3d55;color:white;padding:8px;border-radius:9px;font:inherit}
+.info{display:grid;gap:5px}
+input:checked+.info{text-decoration:none}
+input:checked+.info .title{text-decoration:line-through}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;color:#bdbacf}
+.badge{border-radius:7px;padding:2px 8px;background:#383051;color:#d0beff}
+.low{color:#94e6ce;background:#183533}
+.high{color:#ffd397;background:#403125}
+.late{border-color:#af485d;background:#291b29}
+.late .title,.late .meta{color:#ff8b9e}
+.edit:hover{color:#cbb7ff}
+dialog{width:min(450px,94%);background:#1a1b29;border:1px solid #46415e;border-radius:18px;padding:18px;color:white}
+dialog::backdrop{background:#080812bf}
+dialog form{padding:0;border:none;margin-top:18px}
+dialog input[type=text]{width:100%;flex-basis:100%;padding:10px;border:1px solid #8071ab;border-radius:8px}
+#cancel{background:#313148;color:white;margin-left:auto}
+@media(max-width:620px){
+.options label{display:grid;grid-template-columns:100%}
+.options select,.options input{width:100%;height:40px;padding:4px}
+li button{padding:10px 8px}
+}
+</style>
+<main>
+<header><div class="line" style="margin:0"><svg viewBox="0 0 24 24"><path d="M1 9 12 4 23 9 12 14Z M5 11v6q7 5 14 0v-6M23 9v8"/></svg><h1>სტუდენტის გეგმარი</h1></div><time></time></header>
+<section aria-live="polite">
+<svg id="sky" aria-hidden="true" viewBox="0 0 540 210" preserveAspectRatio="none">
+<defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/></linearGradient><mask id="veil"><rect width="540" height="210" fill="url(#fade)"/></mask></defs>
+<g mask="url(#veil)">
+<circle cx="404" cy="76" r="59" fill="#ffdcff" opacity=".12"/><circle cx="404" cy="76" r="43" fill="#ffdfcf"/>
+<path fill="#a28aec" d="M0 190 180 103 222 121 306 72 401 132 494 87 540 106V210H0"/>
+<path fill="#7456be" d="M0 210 212 140 306 72 269 121 325 110 384 145 540 91V210"/>
+<path fill="#4c388e" d="M0 210 170 144 256 167 353 116 416 139 540 70V210"/>
+<path fill="#30235f" d="M0 210 182 178 340 197 540 120V210"/>
+<g id="trees" fill="#211941"></g>
+<g fill="#fff4ff" id="stars"><path d="m245 42 3 9 8 2-8 2-3 9-2-9-9-2 9-2zM485 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+</g></svg>
+<h2>ჩემი პროგრესი</h2>
+<strong id="percent"></strong>
+<div class="track"><div id="bar"></div></div>
+<small id="summary"></small>
+</section>
+<p id="startup">დავალებების დასამატებლად ჩამოტვირთე ფაილი და გახსენი ბრაუზერში ჩართული JavaScript-ით.</p>
+<form><input type="text" maxlength="250" placeholder="ახალი დავალება..." aria-label="ახალი დავალება" autocomplete="off"><button type="button" id="add" aria-label="დამატება"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>დამატება</span></button>
+<div class="options">
+<label>ბოლო ვადა<input type="date" name="due" min="0001-01-01" max="9999-12-31"></label>
+<label>პრიორიტეტი<select name="priority"><option value="low">დაბალი</option><option value="medium" selected>საშუალო</option><option value="high">მაღალი</option></select></label>
+</div></form>
+<dialog aria-labelledby="heading"><h2 id="heading">დავალების რედაქტირება</h2>
+<form><input type="text" maxlength="250" aria-label="დავალების სათაური" autofocus>
+<button type="button" id="cancel">გაუქმება</button><button type="button" id="apply">შენახვა</button></form><p hidden role="alert" id="editError" style="color:#ffc79b"></p></dialog>
+<p hidden id="warning" role="alert"></p>
+<div class="line"><h2>ჩემი დავალებები</h2><nav aria-label="დავალებების ფილტრი"><button>ყველა</button><button>დარჩენილი</button><button>შესრულებული</button></nav></div>
+<ul></ul><p id="empty"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const field=$('input'), filters=document.querySelectorAll('nav button');
+const form=$('form'), dialog=$('dialog'), editor=$('dialog form'), editTitle=$('dialog input');
+editor.insertBefore($('.options').cloneNode(true),$('#cancel'));
+let tasks=[],filter=0,editing,busy=false;
+function today(){
+ const d=new Date();
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+const months='იანვარი თებერვალი მარტი აპრილი მაისი ივნისი ივლისი აგვისტო სექტემბერი ოქტომბერი ნოემბერი დეკემბერი'.split(' ');
+function dateText(value){
+ const [year,month,day]=value.split('-');
+ return Number(day)+' '+months[month-1]+' '+year;
+}
+let current=today();
+function refreshDay(){
+ if(!busy && current!==today()){current=today();render()}
+}
+setInterval(refreshDay,15000);
+document.addEventListener('visibilitychange',refreshDay);
+function edit(task){
+ $('#editError').hidden=true; editing=task;
+ editTitle.value=task.title;
+ editor.elements.due.value=task.due_date;
+ editor.elements.priority.value=task.priority;
+ dialog.showModal();
+ editTitle.select();
+}
+function applyEdit(){
+ const title=editTitle.value.trim();
+ if(!title){editTitle.focus();return}
+ if(!editor.reportValidity())return;
+ request('PUT',editing.id,{title,due_date:editor.elements.due.value,priority:editor.elements.priority.value},()=>dialog.close());
+}
+$('#cancel').onclick=()=>dialog.close();
+$('#apply').onclick=applyEdit;
+editTitle.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();applyEdit()}
+};
+editor.onsubmit=e=>{e.preventDefault();applyEdit()};
+dialog.oncancel=e=>{if(busy)e.preventDefault()};
+async function request(method,id,body,success){
+ if(busy)return;
+ busy=true;
+ const warning=dialog.open?$('#editError'):$('#warning');
+ warning.hidden=true;
+ const controls=document.querySelectorAll('button,input,select');
+ controls.forEach(el=>el.disabled=true);
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch('/api/tasks'+(id==null?'':'/'+id),{
+   method,signal:controller.signal,
+   headers:body?{'Content-Type':'application/json'}:{},
+   body:JSON.stringify(body)
+  });
+  const result=await response.json();
+  if(!response.ok){
+   warning.textContent=result.error||'მოთხოვნა ვერ შესრულდა.';
+   warning.hidden=false;
+   return;
+  }
+  if(method==='GET') tasks=result;
+  if(method==='POST') tasks.unshift(result);
+  if(method==='PUT') tasks=tasks.map(t=>t.id===id?result:t);
+  if(method==='DELETE') tasks=tasks.filter(t=>t.id!==id);
+  if(success)success();
+  $('#warning').hidden=true;
+ }catch{
+  warning.textContent='კავშირი ვერ დამყარდა. გაუშვი server.py და განაახლე გვერდი მისამართზე http://127.0.0.1:8000';
+  warning.hidden=false;
+ }finally{
+  clearTimeout(timer);
+  busy=false;
+  controls.forEach(el=>el.disabled=false);
+  render();
+  if(method==='POST')field.focus();
+ }
+}
+function render(){
+ current=today();
+ $('time').textContent=['კვირა','ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი'][new Date().getDay()]+', '+dateText(current);
+ const n=tasks.length,done=tasks.filter(t=>t.completed).length;
+ const progress=(n?Math.round(done*100/n):0)+'%';
+ $('#percent').textContent=progress;
+ $('#bar').style.width=progress;
+ $('#summary').textContent=n?n+' დავალებიდან შესრულებულია '+done:'ჯერ დავალებები არ გაქვს';
+ filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===filter));
+ const list=$('ul');
+ list.replaceChildren();
+ tasks.forEach((task,i)=>{
+  if(filter && task.completed!==(filter===2))return;
+  const row=document.createElement('li');
+  row.innerHTML='<label><input type="checkbox"><span class="info"><span class="title"></span><span class="meta"><span class="badge"></span><span class="deadline"></span></span></span></label><button title="წაშლა"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>';
+  row.querySelector('.title').textContent=task.title;
+  const badge=row.querySelector('.badge');
+  badge.textContent=({low:'დაბალი',medium:'საშუალო',high:'მაღალი'})[task.priority];
+  badge.classList.add(task.priority);
+  if(task.due_date){
+   const late=!task.completed && task.due_date<current;
+   row.classList.toggle('late',late);
+   row.querySelector('.deadline').textContent=(late?'ვადაგადაცილებულია · ':'ვადა · ')+dateText(task.due_date);
+  }
+  const check=row.querySelector('input'),del=row.querySelector('button');
+  const pencil=document.createElement('button');
+  pencil.className='edit';
+  pencil.title='რედაქტირება';
+  pencil.setAttribute('aria-label','რედაქტირება — '+task.title);
+  pencil.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>';
+  pencil.onclick=()=>edit(task);
+  row.insertBefore(pencil,del);
+  check.checked=task.completed;
+  check.onchange=()=>{request('PUT',task.id,{completed:check.checked})};
+  del.setAttribute('aria-label','წაშლა — '+task.title);
+  del.onclick=()=>{request('DELETE',task.id)};
+  list.append(row);
+ });
+ $('#empty').hidden=!!list.children.length;
+ $('#empty').textContent=['ჩაწერე პირველი დავალება ზემოთ.','დარჩენილი დავალებები არ გაქვს.','ჯერ არცერთი დავალება არ შეგისრულებია.'][filter];
+}
+filters.forEach((b,i)=>b.onclick=()=>{filter=i;render()});
+function addTask(){
+ const title=field.value.trim();
+ field.focus();
+ if(!title)return;
+ if(!form.reportValidity())return;
+ request('POST',null,{title,completed:false,due_date:form.elements.due.value,priority:form.elements.priority.value},()=>{
+  form.reset();
+  filter=0;
+ });
+}
+$('#add').addEventListener('click',addTask);
+field.addEventListener('keydown',e=>{
+ if(e.key==='Enter' && !e.isComposing){
+  e.preventDefault();
+  addTask();
+ }
+});
+$('form').onsubmit=e=>{e.preventDefault();addTask()};
+request('GET');
+$('#startup').hidden=true;
+for(let i=0;i<45;i++){
+ const x=290+i*6,h=10+i%7*5;
+ $('#trees').insertAdjacentHTML('beforeend','<path transform="translate('+x+' '+(212-i*1.5)+') scale('+h/40+')" d="M-13 0 -6 -14 -10 -14 -4 -26 -7 -26 0 -40 7 -26 4 -26 10 -14 6 -14 13 0Z"/>');
+ $('#stars').insertAdjacentHTML('beforeend','<circle cx="'+(110+i*97%420)+'" cy="'+(6+i*37%67+i%13*2)+'" r="'+(.5+i%4*.25)+'"/>');
+}
+</script>
+</html>

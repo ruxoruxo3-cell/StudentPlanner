@@ -1,0 +1,6 @@
+*.db*
+*.backup.*
+explorer
+__pycache__/
+.env
+.venv/
