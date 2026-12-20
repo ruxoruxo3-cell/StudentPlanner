@@ -1,6 +1,26 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials/
+secrets/
+
+# Private n8n exports and runtime data
+.n8n/
+exports/
+local/
+data/
+*.sqlite*
 *.db*
 *.backup.*
-explorer
-__pycache__/
-.env
+*.log
+
+# Development files
 .venv/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+explorer

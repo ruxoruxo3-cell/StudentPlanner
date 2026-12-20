@@ -1,5 +1,5 @@
 {
-  "name": "API Task Automation",
+  "name": "Student Planner - Telegram Digest",
   "nodes": [
     {
       "parameters": {},
@@ -24,7 +24,7 @@
         -16
       ],
       "id": "709e7dcd-ba9b-43be-a457-4818e79b773a",
-      "name": "HTTP Request"
+      "name": "Fetch Tasks"
     },
     {
       "parameters": {
@@ -58,7 +58,7 @@
         -16
       ],
       "id": "bafa660a-694f-4174-afe6-572e7f93e51f",
-      "name": "If"
+      "name": "Keep Open Tasks"
     },
     {
       "parameters": {
@@ -71,7 +71,7 @@
         -112
       ],
       "id": "81247717-bd19-4077-a8a6-4101957bcbea",
-      "name": "Code in JavaScript"
+      "name": "Format Georgian Digest"
     },
     {
       "parameters": {
@@ -105,43 +105,48 @@
         -112
       ],
       "id": "eb5fa978-67e2-4eb4-8cc2-0705eecf2319",
-      "name": "Send a text message",
-      "webhookId": "fa3c6a0d-b3c8-4dbc-b572-124ea4aa5c36"
+      "name": "Send Telegram Digest"
     }
   ],
   "connections": {
     "When clicking ‘Execute workflow’": {
       "main": [
-        []
-      ]
-    },
-    "HTTP Request": {
-      "main": [
         [
           {
-            "node": "If",
+            "node": "Fetch Tasks",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "If": {
+    "Fetch Tasks": {
       "main": [
         [
           {
-            "node": "Code in JavaScript",
+            "node": "Keep Open Tasks",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code in JavaScript": {
+    "Keep Open Tasks": {
       "main": [
         [
           {
-            "node": "Send a text message",
+            "node": "Format Georgian Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Georgian Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Digest",
             "type": "main",
             "index": 0
           }
@@ -152,25 +157,26 @@
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "Fetch Tasks",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Send a text message": {
+    "Send Telegram Digest": {
       "main": [
         []
       ]
     }
   },
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "timezone": "Asia/Tbilisi",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": true
+    "availableInMCP": false
   }
 }
