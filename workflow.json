@@ -62,7 +62,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const tasks = $input.all().map(item => item.json);\n\nconst priorities = {\n  high: \"🔴 მაღალი\",\n  medium: \"🟡 საშუალო\",\n  low: \"🟢 დაბალი\"\n};\n\nconst list = tasks.map((task, i) =>\n  `${i + 1}. ${task.title}\nპრიორიტეტი: ${priorities[task.priority]}\nბოლო ვადა: ${task.due_date || \"არ არის მითითებული\"}`\n);\n\nreturn [{\n  json: {\n    report: `🎓 ჩემი დავალებები\\n\\nდარჩენილია ${tasks.length} დავალება.\\n\\n${list.join(\"\\n\\n\")}`\n  }\n}];"
+        "jsCode": "const tasks = $input.all().map(item => item.json);\n\nconst priorities = {\n  high: \"🔴 მაღალი\",\n  medium: \"🟡 საშუალო\",\n  low: \"🟢 დაბალი\"\n};\n\nconst list = tasks.map((task, i) =>\n  `${i + 1}. ${task.title}\nპრიორიტეტი: ${priorities[task.priority]}\nბოლო ვადა: ${task.due_date || \"არ არის მითითებული\"}`\n);\n\nif (!list.length) return [];\nconst header = `🎓 ჩემი დავალებები\\n\\nდარჩენილია ${tasks.length} დავალება.\\n\\n`;\nconst lines = [];\nlet length = header.length;\nfor (const line of list) {\n  if (length + line.length + 2 > 3600) break;\n  lines.push(line);\n  length += line.length + 2;\n}\nconst more = list.length - lines.length;\nconst footer = more ? `\\n\\nკიდევ ${more} დავალება იხილე StudentPlanner-ში.` : \"\";\nconst report = (header + lines.join(\"\\n\\n\") + footer)\n  .replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\nreturn [{json: {report}}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -96,7 +96,10 @@
       "parameters": {
         "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "={{ $json.report}}",
-        "additionalFields": {}
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,

@@ -47,7 +47,7 @@ Use `low`, `medium` or `high` for priority and a Boolean for `completed`. Dates 
 1. Import [workflow.json](workflow.json) in n8n. Keep it inactive while configuring.
 2. In **Fetch Tasks**, check that n8n can reach `/api/tasks`. The template uses `host.docker.internal:8000` for Docker Desktop. Native n8n on the same host can use `127.0.0.1:8000`. If Docker cannot reach the loopback service, check host networking before changing the server binding.
 3. Start a private conversation with your bot. Select a Telegram credential and replace the chat ID placeholder in **Send Telegram Digest**.
-4. For a preview, execute only through **Format Georgian Digest**. A full manual run can send a real message. With one open task and one completed task, only the open task should appear. An empty result produces no message.
+4. For a preview, execute only through **Format Georgian Digest**. A full manual run can send a real message. With one open task and one completed task, only the open task should appear. An empty result produces no message. Long digests show the newest tasks that fit and include a count of the remaining tasks. Titles are escaped for Telegram HTML.
 5. Publish only when ready for daily delivery at 09:00 Asia/Tbilisi. Both the API and n8n must be running.
 
 ## Tests
